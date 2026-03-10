@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StyleVision AI — See Your Dream Hairstyle</title>
+  <meta name="description" content="StyleVision AI — visualize hairstyles on your own avatar before booking at your salon." />
+  <link rel="stylesheet" href="styles/landing.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="scripts/app.js"></script>
+
+
+</head>
+<body class="bg-off-white text-charcoal antialiased leading-relaxed">
+
+  <!-- NAV -->
+  <header class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-rose-primary flex items-center justify-center text-black font-bold">SV</div>
+      <span class="font-semibold text-lg">StyleVision AI</span>
+    </a>
+    <nav class="space-x-6 hidden md:flex">
+      <a class="hover:underline" href="#how">How it works</a>
+      <a class="hover:underline" href="#demo">Try Demo</a>
+      <a class="hover:underline" href="#pricing">Pricing</a>
+      <a class="px-4 py-2 rounded-full bg-rose-primary text-black" href="#contact"></a>
+    </nav>
+  </header>
+
+  <!-- HERO: full width video banner -->
+  <section class="relative w-full overflow-hidden">
+    <video class="w-full h-[64vh] object-cover" autoplay muted loop playsinline poster="/assets/hero-poster.jpg">
+      Replace src with your hero mp4/video demonstrating upload -> avatar -> styling -> booking 
+      <source src="images/" type="video/mp4">
+      Your browser does not support the video tag.
+    </video> 
+
+    <!-- overlay content -->
+    <div class="absolute inset-0 flex items-center">
+      <div class="max-w-6xl mx-auto px-6 w-full">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="text-white p-8 md:p-12 hero-gradient rounded-md glass">
+            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">See Your Dream Hairstyle Before Your Appointment</h1>
+            <p class="mt-4 text-lg md:text-xl opacity-90">Upload a selfie, describe the look, and watch our AI render a realistic preview on your avatar — then book with confidence.</p>
+            <div class="mt-6 flex gap-4">
+              <a href="#demo" class="inline-block px-6 py-3 rounded-full bg-#fiabba text-rose-primary font-semibold shadow text-white">Try the Demo</a>
+              <a href="#pricing" class="inline-block px-6 py-3 rounded-full border border-white text-white">View Pricing</a>
+            </div>
+            <p class="mt-6 text-sm opacity-80">Used by forward-thinking salons to boost bookings and delight clients.</p>
+          </div>
+
+          <!-- Quick demo card (interactive placeholders) -->
+          <div class="bg-white p-6 rounded-lg avatar-frame">
+            <div class="flex items-center gap-4">
+              <div class="w-20 h-20 rounded-md overflow-hidden bg-gray-100 flex items-center justify-center">
+                <!-- placeholder for a small looping preview --><img id="miniPreview" src="/images/pic2.jpg" alt="demo" class="object-cover w-full h-full">
+              </div>
+              <div>
+                <div class="font-semibold">Live Demo</div>
+                <div class="text-sm text-gray-600">Drag a photo or click upload — see a styled preview in seconds.</div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <label class="w-full cursor-pointer">
+                <input id="uploadInput" type="file" accept="image/*" class="sr-only">
+                <div class="px-4 py-3 rounded-md border border-dashed border-gray-200 text-center">Upload a photo to try it</div>
+              </label>
+              <button id="demoGenerate" class="mt-3 w-full px-4 py-2 rounded-md bg-rose-primary text-white font-semibold">Generate Preview</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="max-w-6xl mx-auto px-6 py-16">
+    <h2 class="text-2xl font-bold text-rose-primary">How It Works</h2>
+    <p class="mt-2 max-w-2xl text-gray-700">Three simple steps to visualize, refine, and book your look.</p>
+
+    <div class="mt-8 grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-lg glass">
+        <div class="w-14 h-14 rounded-lg bg-lavender-mist flex items-center justify-center font-bold">Step 1</div>
+        <h3 class="mt-4 font-semibold">Upload Your Photo</h3>
+        <p class="mt-2 text-sm text-gray-600">Securely upload a selfie — our system creates a realistic avatar while preserving privacy.</p>
+      </div>
+      <div class="p-6 rounded-lg glass">
+        <div class="w-14 h-14 rounded-lg bg-rose-primary text-black flex items-center justify-center font-bold">Step 2</div>
+        <h3 class="mt-4 font-semibold">Describe Your Style</h3>
+        <p class="mt-2 text-sm text-gray-600">Prompt the AI with hair, colour, length, and texture details. Try: "long box braids with caramel highlights"</p>
+      </div>
+      <div class="p-6 rounded-lg glass">
+        <div class="w-14 h-14 rounded-lg bg-gold-accent flex items-center justify-center font-bold">Step 3</div>
+        <h3 class="mt-4 font-semibold">Preview & Book</h3>
+        <p class="mt-2 text-sm text-gray-600">Refine the preview and book an appointment. Stylists receive the avatar + notes ahead of time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY SALONS LOVE -->
+  <section class="bg-white py-12">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-2xl font-bold">Why Salons Love StyleVision</h2>
+      <div class="mt-6 grid md:grid-cols-4 gap-4">
+        <div class="p-4 rounded-lg text-center glass">
+          <div class="text-3xl">
+          <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" stroke="#555" stroke-width="0px" class="bi bi-graph-up-arrow" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M0 0h1v15h15v1H0zm10 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V4.9l-3.613 4.417a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61L13.445 4H10.5a.5.5 0 0 1-.5-.5"/>
+          </svg>
+          </div>
+          <h4 class="mt-2 font-semibold">Boost Bookings</h4>
+          <p class="text-sm text-gray-600">Customers book with more confidence when they can see results.</p>
+        </div>
+        <div class="p-4 rounded-lg text-center glass">
+          <div class="text-3xl"></div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" stroke="#555" stroke-width="0px" class="bi bi-lightbulb" viewBox="0 0 16 16">
+          <path d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a2 2 0 0 0-.453-.618A5.98 5.98 0 0 1 2 6m6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.83 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1"/>
+          </svg>
+          <h4 class="mt-2 font-semibold">Prep with Precision</h4>
+          <p class="text-sm text-gray-600">Stylists receive exact prompts and avatars to speed prep time.</p>
+        </div>
+        <div class="p-4 rounded-lg text-center glass">
+          <div class="text-3xl"></div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" stroke="#555" stroke-width="0" class="bi bi-gem" viewBox="0 0 16 16">
+          <path d="M3.1.7a.5.5 0 0 1 .4-.2h9a.5.5 0 0 1 .4.2l2.976 3.974c.149.185.156.45.01.644L8.4 15.3a.5.5 0 0 1-.8 0L.1 5.3a.5.5 0 0 1 0-.6zm11.386 3.785-1.806-2.41-.776 2.413zm-3.633.004.961-2.989H4.186l.963 2.995zM5.47 5.495 8 13.366l2.532-7.876zm-1.371-.999-.78-2.422-1.818 2.425zM1.499 5.5l5.113 6.817-2.192-6.82zm7.889 6.817 5.123-6.83-2.928.002z"/>
+          </svg>
+          <h4 class="mt-2 font-semibold">Upsell Premium Looks</h4>
+          <p class="text-sm text-gray-600">Suggest add-ons based on the previewed style.</p>
+        </div>
+        <div class="p-4 rounded-lg text-center glass">
+          <div class="text-3xl"></div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" stroke="#555" stroke-width="0" class="bi bi-rocket-takeoff" viewBox="0 0 16 16">
+          <path d="M9.752 6.193c.599.6 1.73.437 2.528-.362s.96-1.932.362-2.531c-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532"/>
+          <path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9 9 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a10 10 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093q.1.026.16.045c.184.06.279.13.351.295l.029.073a3.5 3.5 0 0 1 .157.721c.055.485.051 1.178-.159 2.065m-4.828 7.475.04-.04-.107 1.081a1.54 1.54 0 0 1-.44.913l-1.298 1.3.054-.38c.072-.506-.034-.993-.172-1.418a9 9 0 0 0-.164-.45c.738-.065 1.462-.38 2.087-1.006M5.205 5c-.625.626-.94 1.351-1.004 2.09a9 9 0 0 0-.45-.164c-.424-.138-.91-.244-1.416-.172l-.38.054 1.3-1.3c.245-.246.566-.401.91-.44l1.08-.107zm9.406-3.961c-.38-.034-.967-.027-1.746.163-1.558.38-3.917 1.496-6.937 4.521-.62.62-.799 1.34-.687 2.051.107.676.483 1.362 1.048 1.928.564.565 1.25.941 1.924 1.049.71.112 1.429-.067 2.048-.688 3.079-3.083 4.192-5.444 4.556-6.987.183-.771.18-1.345.138-1.713a3 3 0 0 0-.045-.283 3 3 0 0 0-.3-.041Z"/>
+          <path d="M7.009 12.139a7.6 7.6 0 0 1-1.804-1.352A7.6 7.6 0 0 1 3.794 8.86c-1.102.992-1.965 5.054-1.839 5.18.125.126 3.936-.896 5.054-1.902Z"/>
+          </svg>
+          <h4 class="mt-2 font-semibold">Stand Out</h4>
+          <p class="text-sm text-gray-600">Differentiate your salon with cutting-edge tech.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO / INTERACTIVE PREVIEW -->
+  <section id="demo" class="max-w-6xl mx-auto px-6 py-16">
+    <h2 class="text-2xl font-bold">Try It Now</h2>
+    <p class="mt-2 text-gray-700">This is a polished prototype. Replace the placeholder assets with your AI endpoints for a working demo.</p>
+
+    <div class="mt-8 grid md:grid-cols-2 gap-8 items-start">
+      <div class="bg-white p-6 rounded-lg avatar-frame">
+        <div class="text-sm text-gray-600">Step 1 — Upload your selfie</div>
+        <label class="mt-3 block">
+          <input id="uploadInput2" type="file" accept="image/*" class="sr-only">
+          <div class="cursor-pointer rounded-md border border-dashed border-gray-200 px-4 py-6 text-center">Click to upload or drag & drop</div>
+        </label>
+
+        <div class="mt-4">
+          <div class="text-sm text-gray-600">Step 2 — Describe your hairstyle</div>
+          <input id="stylePrompt" placeholder="e.g. long box braids with caramel highlights" class="mt-2 w-full rounded-md border px-4 py-2" />
+
+          <button id="generateBtn" class="mt-4 w-full px-4 py-2 rounded-md bg-rose-primary text-white font-semibold">Generate Preview</button>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg avatar-frame">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-sm text-gray-600">Preview</div>
+            <div class="font-semibold">Your avatar with selected style</div>
+          </div>
+          <div class="text-sm text-gray-500">Protected • Private</div>
+        </div>
+
+        <div class="mt-4 h-96 rounded-md bg-gray-50 overflow-hidden flex items-center justify-center">
+          <!-- Placeholder preview image. Replace with real rendered image from AI. -->
+          <img id="avatarPreview" src="/assets/avatar-placeholder.jpg" alt="avatar preview" class="object-contain w-full h-full">
+        </div>
+
+        <div class="mt-4 flex gap-3">
+          <button id="bookBtn" class="flex-1 px-4 py-2 rounded-md bg-gold-accent font-semibold">Book Appointment</button>
+          <button id="saveBtn" class="px-4 py-2 rounded-md border">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-6 text-sm text-gray-500">Developer note: integrate your avatar-generation endpoint and hairstyle renderer; the UI will call those endpoints and display results in the #avatarPreview image.</p>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="max-w-6xl mx-auto px-6 py-12">
+    <h2 class="text-2xl font-bold">Pricing Plans</h2>
+    <div class="mt-6 grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-lg glass">
+        <h3 class="font-semibold">Starter</h3>
+        <div class="mt-2 text-3xl font-bold">$29<span class="text-sm">/mo</span></div>
+        <ul class="mt-4 text-sm text-gray-600 space-y-2">
+          <li>Up to 100 avatar renders/month</li>
+          <li>Basic booking integration</li>
+        </ul>
+        <button class="mt-6 w-full px-4 py-2 rounded-md bg-rose-primary text-black">Choose Starter</button>
+      </div>
+      <div class="p-6 rounded-lg glass border-2 border-rose-primary">
+        <h3 class="font-semibold">Pro</h3>
+        <div class="mt-2 text-3xl font-bold">$79<span class="text-sm">/mo</span></div>
+        <ul class="mt-4 text-sm text-gray-600 space-y-2">
+          <li>Unlimited renders</li>
+          <li>Stylist dashboard & SMS reminders</li>
+        </ul>
+        <button class="mt-6 w-full px-4 py-2 rounded-md bg-rose-primary text-black">Choose Pro</button>
+      </div>
+      <div class="p-6 rounded-lg glass">
+        <h3 class="font-semibold">Enterprise</h3>
+        <div class="mt-2 text-3xl font-bold">Custom</div>
+        <ul class="mt-4 text-sm text-gray-600 space-y-2">
+          <li>Multi-location support</li>
+          <li>White-labeling</li>
+        </ul>
+        <button class="mt-6 w-full px-4 py-2 rounded-md bg-rose-primary text-black">Contact Sales</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-charcoal text-black py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <div class="font-semibold">StyleVision AI</div>
+        <div class="text-sm opacity-80">Contact: minenhle@email.com</div>
+      </div>
+      <div class="flex gap-4">
+        <a href="#" class="text-sm opacity-80">Terms</a>
+        <a href="#" class="text-sm opacity-80">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StyleVision AI — Try Hairstyles Before You Book</title>
+  <meta name="description" content="Upload a selfie, paint the area to edit, try a new style with AI, then book instantly via Calendly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles/styles.css">
+</head>
+<body class="bg-off-white text-charcoal">
+  <!-- HERO -->
+  <header class="relative isolate overflow-hidden">
+    <video class="absolute inset-0 h-full w-full object-cover opacity-70" autoplay muted loop playsinline poster="/assets/hero-fallback.jpg">
+      <source src="/assets/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-gradient absolute inset-0"></div>
+    <div class="relative z-10 mx-auto max-w-7xl px-6 py-20 lg:py-28">
+      <div class="max-w-3xl text-white">
+        <h1 class="text-4xl sm:text-6xl font-extrabold leading-tight">See your next <span class="underline decoration-wavy decoration-golden">hairstyle</span> before the scissors.</h1>
+        <p class="mt-4 text-lg/7 sm:text-xl/8 opacity-95">AI inpainting tailored for salons. Upload a selfie, brush the area to edit, describe the style, and book.</p>
+        <div class="mt-8 flex gap-3">
+          <a href="#studio" class="btn-primary">Try it now</a>
+          <button id="bookBtn" class="btn-secondary">Book a stylist</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STUDIO -->
+  <main id="studio" class="mx-auto max-w-7xl px-6 py-14">
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <!-- Left: Upload + Canvas -->
+      <section class="p-5 glass rounded-2xl shadow-xl">
+        <h2 class="text-2xl font-bold mb-3">1) Upload & paint mask</h2>
+        <input id="uploadInput" type="file" accept="image/*" class="file-input" />
+        <div class="mt-4 relative aspect-[4/5] bg-white/60 rounded-xl overflow-hidden">
+          <img id="baseImage" class="absolute inset-0 w-full h-full object-contain" alt="Base" />
+          <canvas id="maskCanvas" class="absolute inset-0"></canvas>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-2"><input id="brushSize" type="range" min="8" max="80" value="36" /> <span class="text-sm">Brush</span></label>
+          <button id="toggleErase" class="chip">Erase</button>
+          <button id="clearMask" class="chip">Clear mask</button>
+        </div>
+      </section>
+
+      <!-- Right: Prompt + Generate -->
+      <section class="p-5 glass rounded-2xl shadow-xl">
+        <h2 class="text-2xl font-bold mb-3">2) Describe your style</h2>
+        <textarea id="stylePrompt" class="prompt" rows="5" placeholder="e.g., Soft curtain bangs with chest-length layers, subtle caramel highlights, glossy finish"></textarea>
+        <div class="grid sm:grid-cols-3 gap-2 mt-2">
+          <button data-preset="bob with wispy bangs, shiny black" class="preset">Classic bob</button>
+          <button data-preset="long layers, face-framing, honey blonde balayage" class="preset">Balayage</button>
+          <button data-preset="pixie cut, textured top, natural brown" class="preset">Pixie</button>
+        </div>
+        <div class="mt-6 flex items-center gap-3">
+          <button id="generateBtn" class="btn-primary">Generate preview</button>
+          <span id="genStatus" class="text-sm text-slate-600"></span>
+        </div>
+        <div class="mt-6">
+          <h3 class="text-lg font-semibold mb-2">Result</h3>
+          <img id="avatarPreview" class="avatar-frame w-full" alt="Result preview" />
+        </div>
+      </section>
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-12 text-center">
+      <p class="text-slate-600">Happy with the look?</p>
+      <button id="bookBtn2" class="btn-secondary mt-2">Book this style</button>
+    </div>
+  </main>
+
+  <footer class="py-10 text-center text-slate-500">© <span id="year"></span> StyleVision AI</footer>
+  <script src="scripts/app.js" type="module"></script>
+  
+</body>
+</html>

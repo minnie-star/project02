@@ -1,0 +1,20 @@
+.bg-off-white { background-color: white; }
+.text-charcoal { color: #333333; }
+/* Add all previous custom styles from your prototype */
+.glass {
+  background: white;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 30px rgba(16, 24, 40, 0.12);
+}
+.hero-gradient {
+  background: linear-gradient(90deg, rgba(232,106,146,0.85) 0%, rgba(203,170,203,0.7) 50%, rgba(128, 252, 246, 0.6) 100%);
+  mix-blend-mode: multiply;
+}
+.avatar-frame {
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(16, 24, 40, 0.12);
+}
+
+svg {
+  align-items: center;
+}
